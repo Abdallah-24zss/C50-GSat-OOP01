@@ -122,7 +122,47 @@ namespace task1_oop
                 return DeliveryFee + (decimal)(Weight * 5);
             }
         }
+
+
+
+        #region Q3(practical)
+
+        // Add constructor overloading to Shipment:
+
+        // 1. The first constructor receives only trackingCode
+        // It uses default values:
+        // Description = "Unknown", Weight = 1,DeliveryFee = 50, and a default destination
+
+        // 2. The second constructor receives trackingCode,description, weight, deliveryFee, and destination
+        // Each constructor must initialize the object with valid data
+
+
+        // Solution
+        public Shipment(string trackingCode) : this(trackingCode, "Unknown", 1, 50, default)
+        {
+        }
+
+        public Shipment(string trackingCode, string description,double weight, decimal deliveryFee,DeliveryAddress destination)
+        {
+            this.trackingCode = "Unknown";
+            this.description = "Unknown";
+            this.weight = 1;
+            this.deliveryFee = 50;
+            Destination = destination;
+
+            TrackingCode = trackingCode;
+            Description = description;
+            Weight = weight;
+            DeliveryFee = deliveryFee;
+        }
+
+        #endregion
+
+
     }
 
     #endregion
+
+
+
 }
