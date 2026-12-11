@@ -158,6 +158,34 @@ namespace task1_oop
 
         #endregion
 
+        #region Q4(practical)
+
+        // Add the following methods to Shipment:
+
+        // UpdateDeliveryFee(decimal newFee): Updates the fee only when newFee is greater than 0.
+        // PrintShipment():Prints all shipment information, includingthe estimated cost.
+
+
+        // Solution
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0)
+            {
+                DeliveryFee = newFee;
+            }
+        }
+
+        public void PrintShipment()
+        {
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight} KG");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee} EGP");
+            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
+        }
+
+        #endregion
 
     }
 
