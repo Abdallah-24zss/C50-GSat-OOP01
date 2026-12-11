@@ -26,6 +26,30 @@
             // is reflected when accessing it through the other variable.
 
             #endregion
+
+            #region Q2
+
+            // A) Identify at least three problems with this design
+            // from an encapsulation perspective : 
+
+            // Answer:
+            // 1. All fields are public, allowing direct access
+            //    and modification from outside the struct.
+            // 2. There is no validation, so invalid values can
+            //    be assigned, such as negative Weight or DeliveryFee.
+            // 3. There is no control over read and write access to the fields.
+
+
+            // B) How can private fields and public properties
+            // improve this design?
+
+            // Answer:
+            // Private fields prevent direct access from outside the struct.
+            // Public properties provide controlled access through getters and setters.
+            // Validation can be added inside setters to prevent invalid values and maintain data integrity.
+            // Access to reading and modifying data can be controlled.
+
+            #endregion
         }
     }
 }
