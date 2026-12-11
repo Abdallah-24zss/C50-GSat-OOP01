@@ -2,6 +2,25 @@
 {
     internal class Program
     {
+
+        public struct DeliveryAddress
+        {
+            public string City;
+            public string Street;
+            public int BuildingNumber;
+
+            public DeliveryAddress(string city, string street, int buildingNumber)
+            {
+                City = city;
+                Street = street;
+                BuildingNumber = buildingNumber;
+            }
+
+            public string GetFullAddress()
+            {
+                return $"{BuildingNumber} {Street}, {City}";
+            }
+        }
         static void Main(string[] args)
         {
             #region Q1(a,b)
@@ -48,6 +67,32 @@
             // Public properties provide controlled access through getters and setters.
             // Validation can be added inside setters to prevent invalid values and maintain data integrity.
             // Access to reading and modifying data can be controlled.
+
+            #endregion
+
+            #region Q1(practical)
+
+            // Create a DeliveryAddress struct with:
+            // - City of type string
+            // - Street of type string
+            // - BuildingNumber of type int
+            // - constructor that initializes all fields
+            // - GetFullAddress() method that returns the complete address as one string
+
+            // Create one DeliveryAddress value, copy it into a
+            // second variable, modify the copy, and print both
+            // values to prove that the original did not change :
+
+
+            // Solution
+            DeliveryAddress address1 = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+            DeliveryAddress address2 = address1;
+
+            address2.Street = "Makram Ebeid Street";
+            address2.BuildingNumber = 20;
+
+            Console.WriteLine("Original Address: " + address1.GetFullAddress());
+            Console.WriteLine("Copied Address: " + address2.GetFullAddress());
 
             #endregion
         }
