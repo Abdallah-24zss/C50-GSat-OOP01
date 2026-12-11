@@ -79,7 +79,102 @@
 
             #endregion
 
-          
+            #region Q6
+
+            // In Main, build a Console Application that does the following:
+
+            // a. Create a DeliveryCenter.
+            // b. Read data for three shipments from the user.
+            // c. Create each Shipment and add it to the DeliveryCenter.
+            // d. Print the three shipments using the integer indexer.
+            // e. Ask the user to enter a tracking code.
+            // f. Search for the shipment using the string indexer.
+            // g. Print the shipment if found; otherwise print "Shipment not found.
+            // h. Demonstrate the DeliveryAddress struct copy behavior.
+
+
+            // Solution
+
+            DeliveryCenter center = new DeliveryCenter();
+
+            for (int i = 0; i < 3; i++)
+            {
+                Console.WriteLine($"Enter Shipment {i + 1} Data");
+
+                Console.Write("Tracking Code: ");
+                string trackingCode = Console.ReadLine() ?? "";
+
+                Console.Write("Description: ");
+                string description = Console.ReadLine() ?? "";
+
+                Console.Write("Weight: ");
+                double weight = double.Parse(Console.ReadLine()!);
+
+                Console.Write("Delivery Fee: ");
+                decimal deliveryFee = decimal.Parse(Console.ReadLine()!);
+
+                Console.Write("City: ");
+                string city = Console.ReadLine() ?? "";
+
+                Console.Write("Street: ");
+                string street = Console.ReadLine() ?? "";
+
+                Console.Write("Building Number: ");
+                int buildingNumber = int.Parse(Console.ReadLine()!);
+
+                DeliveryAddress destination = new DeliveryAddress(city, street, buildingNumber);
+
+                Shipment shipment = new Shipment(trackingCode, description, weight,deliveryFee, destination);
+
+                if (center.AddShipment(shipment))
+                {
+                    Console.WriteLine("Shipment added successfully.");
+                }
+
+                Console.WriteLine();
+            }
+
+            Console.WriteLine("--- All Shipments ---");
+
+            for (int i = 0; i < 3; i++)
+            {
+                center[i].PrintShipment();
+                Console.WriteLine();
+            }
+
+            Console.Write("Enter a tracking code to search: ");
+            string searchCode = Console.ReadLine() ?? "";
+
+            Shipment found = center[searchCode];
+
+            if (!string.IsNullOrWhiteSpace(found.TrackingCode))
+            {
+                Console.WriteLine($"Shipment found: {found.TrackingCode} - {found.Description}");
+                found.PrintShipment();
+            }
+            else
+            {
+                Console.WriteLine("Shipment not found.");
+            }
+
+            Console.WriteLine("\n--- Struct Copy Test ---");
+
+            DeliveryAddress originalAddress = new DeliveryAddress(
+                "Cairo", "Tahrir Street", 15);
+
+            DeliveryAddress copiedAddress = originalAddress;
+
+            copiedAddress.Street = "Makram Ebeid Street";
+            copiedAddress.BuildingNumber = 20;
+
+            Console.WriteLine("Original Address: " +
+                originalAddress.GetFullAddress());
+
+            Console.WriteLine("Copied Address: " +
+                copiedAddress.GetFullAddress());
+
+            #endregion
+
         }
     }
 }
